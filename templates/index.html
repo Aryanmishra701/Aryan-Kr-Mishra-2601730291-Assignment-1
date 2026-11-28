@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="site-header"><nav class="nav-inner container">
+  <a class="brand" href="#home">{{ profile.name }}<span>.</span></a>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <div class="nav-links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a class="nav-cta" href="/admin/login">Admin</a></div>
+</nav></header>
+<main id="main-content">
+<section class="hero container" id="home">
+  <div class="hero-copy"><p class="eyebrow">HELLO, I'M</p><h1>{{ profile.name }}</h1><h2>{{ profile.role }}</h2>
+  <p class="hero-text">{{ profile.tagline }}</p><div class="hero-actions"><a class="btn primary" href="#projects">Explore projects</a><a class="btn secondary" href="#contact">Let's connect</a></div>
+  <p class="availability"><span></span> Open to learning and collaboration</p></div>
+  <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="avatar">✦</div><div class="float-tag tag-top">AI / ML</div><div class="float-tag tag-bottom">WEB DEV</div></div>
+</section>
+<section class="section container" id="about"><div class="about-profile"><img class="profile-photo" src="{{ url_for('static', filename='images/profile-avatar.svg') }}" alt="Illustrated profile avatar"><div><p class="eyebrow">A LITTLE ABOUT ME</p><h2 class="section-title">Curious mind. <span>Practical builder.</span></h2></div></div>
+<p class="section-lead">I am a B.Tech student focused on Artificial Intelligence and Machine Learning, with an interest in building accessible, responsive web experiences. I enjoy turning ideas into useful applications and continuously improving my skills through hands-on projects.</p>
+<div class="about-stats"><div><strong>01</strong><span>Curiosity-driven</span></div><div><strong>02</strong><span>Project-focused</span></div><div><strong>03</strong><span>Always learning</span></div></div></section>
+<section class="section alt-section" id="skills"><div class="container"><p class="eyebrow">WHAT I WORK WITH</p><h2 class="section-title">Skills & <span>toolkit</span></h2>
+<div class="skills-grid">{% for skill in skills %}<article class="skill-card"><div class="skill-head"><h3>{{ skill.name }}</h3><span>{{ skill.proficiency }}%</span></div><p>{{ skill.category }}</p><div class="progress"><span style="width: {{ skill.proficiency }}%"></span></div></article>{% else %}<p>Add skills from the admin dashboard.</p>{% endfor %}</div></div></section>
+<section class="section container" id="projects"><p class="eyebrow">SELECTED WORK</p><h2 class="section-title">Featured <span>projects</span></h2>
+<div class="project-grid">{% for project in projects %}<article class="project-card"><div class="project-number">PROJECT / {{ "%02d"|format(loop.index) }}</div><p class="project-category">{{ project.category }}</p><h3>{{ project.title }}</h3><p class="project-description">{{ project.description }}</p><p class="tech">{{ project.tech_stack }}</p><div class="project-links">{% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener">GitHub ↗</a>{% endif %}{% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener">Live demo ↗</a>{% endif %}</div></article>{% else %}<p>No projects added yet.</p>{% endfor %}</div></section>
+<section class="section assistant-section"><div class="container assistant-box"><div><p class="eyebrow">PORTFOLIO ASSISTANT</p><h2>Have a quick <span>question?</span></h2><p>Ask about skills, projects, education or contact details. Answers are retrieved from the portfolio FAQ.</p></div><div class="chat-panel"><div id="chat-log" class="chat-log"><p class="bot-message">Hi! Ask me something about this portfolio.</p></div><form id="chat-form"><input id="chat-input" placeholder="e.g. What technologies do you know?" required><button class="btn primary">Ask</button></form></div></div></section>
+<section class="section container" id="contact"><p class="eyebrow">GET IN TOUCH</p><h2 class="section-title">Let's start a <span>conversation.</span></h2><div class="contact-layout"><div><p class="section-lead">Have a project idea, opportunity or question? Send a message using this form.</p><p class="contact-email">{{ profile.email }}</p></div>
+<form class="contact-form" method="post" action="{{ url_for('contact') }}"><label>Name<input name="name" required maxlength="100" placeholder="Your name"></label><label>Email<input name="email" type="email" required maxlength="150" placeholder="you@example.com"></label><label>Subject<input name="subject" maxlength="180" placeholder="What is this about?"></label><label>Message<textarea name="message" required rows="5" placeholder="Write your message..."></textarea></label><button class="btn primary">Send message ↗</button></form></div></section>
+</main><footer class="footer"><div class="container footer-inner"><span>© {{ profile.name }} · Built with purpose.</span><a href="#home">Back to top ↑</a></div></footer>
+{% endblock %}
